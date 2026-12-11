@@ -22,7 +22,7 @@ internal static class NativeWorkbenchCheckEnvironment
             ? GameVersionDetector.DetectFromCandidates([info]).NormalizedVersion : fallbackVersion);
     }
 
-    internal static ModRuntimeSnapshot Initialize(string purpose, string gameVersion = "0.111.0")
+    internal static ModRuntimeSnapshot Initialize(string purpose, string gameVersion = "0.111.0", bool loadLocalization = true)
     {
         if (Environment.GetEnvironmentVariable("RT2_AUTHORED_GODOT_RUNNER") != "1")
             throw new InvalidOperationException("Use AuthoredEventChecks native host and RT2_NATIVE_CHECK for this check");
@@ -42,7 +42,7 @@ internal static class NativeWorkbenchCheckEnvironment
         SaveManager.Instance.InitProfileId(1);
         SaveManager.Instance.InitProgressData();
         SaveManager.Instance.SettingsSave.Language = "eng";
-        MegaCrit.Sts2.Core.Localization.LocManager.Initialize();
+        if (loadLocalization) MegaCrit.Sts2.Core.Localization.LocManager.Initialize();
         // Native catalog initialization uses mock saves. Standard party authority
         // rejects WorldGameMode.Test; the same mock survives this runtime-mode flip.
         TestMode.IsOn = false;

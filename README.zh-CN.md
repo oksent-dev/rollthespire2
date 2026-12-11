@@ -8,7 +8,7 @@ RolltheSpire2（RT2）是《杀戮尖塔 2》的游戏内筛种与种子分析 M
 
 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3755166888) · [GitHub 下载最新版](https://github.com/FalseOcean/rollthespire2/releases/latest)
 
-在 Windows 上，RT2 会为游戏正式版 **0.111.1** 和测试版 **0.114.0** 自动选择对应规则。本分支针对 **0.115.0 公开测试版** 修复了事件预测所用的游戏 API，并使用当前游戏数据进入兼容筛种。预测规则仍显示版本未验证的提示；普通筛种需要重新采集 0.115.0 的原版数据。[分支发布页](https://github.com/oksent-dev/rollthespire2/releases)
+本分支支持 **0.115.0 公开测试版**，适配了游戏内事件接口，并为六个角色采集了新版的普通筛种数据。兼容筛种使用当前游戏的数据。预测规则保留版本未验证的提示，因为与原版游戏的对照验证仅覆盖了部分结果。[分支发布页](https://github.com/oksent-dev/rollthespire2/releases)
 
 **RT2 1.5.2**　普通环境适合按原版、全解锁规则找种子并与别人分享。兼容环境可以读取单人或多人大厅，按模组、存档进度及标准自定义玩法筛种。两种环境可以在「搜索设置」中切换。
 

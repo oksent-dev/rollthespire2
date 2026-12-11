@@ -92,7 +92,7 @@ public partial class Runner
         }
         if (Exact(solo) != SearchDisposition.Match || Exact(changed) != SearchDisposition.NoMatch)
             throw new InvalidDataException("First shop Exact did not distinguish the captured pools");
-        if (version == "0.114.0") VerifyNativeShop(input.CanonicalSeed, first, alternate.Merchants.Single().UncommonColorless, () =>
+        if (version is RuntimeVersionCompatibility.Beta114Version or RuntimeVersionCompatibility.Beta115Version) VerifyNativeShop(input.CanonicalSeed, first, alternate.Merchants.Single().UncommonColorless, () =>
         {
             if (Exact(data.Solo(data.Characters[0], 0)) != SearchDisposition.Match)
                 throw new InvalidDataException("Patched live pool affected ordinary search");

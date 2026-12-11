@@ -31,7 +31,8 @@ internal static class VerifiedVanillaBaselineRegistry
             VerificationEvidence = "Stable111Schema1:2026-11-20:captured-seven-domains-and-unlock-universe-match-0.111.0"
         },
         VerifiedVanillaBaselineBeta113Schema1.Value,
-        VerifiedVanillaBaselineBeta114Schema1.Value
+        VerifiedVanillaBaselineBeta114Schema1.Value,
+        VerifiedVanillaBaselineBeta115Schema1.Value
     };
 
     public static IReadOnlyList<VerifiedVanillaBaseline> GetAll() => Entries;

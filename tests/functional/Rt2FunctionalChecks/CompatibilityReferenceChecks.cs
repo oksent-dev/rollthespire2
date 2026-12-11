@@ -43,6 +43,13 @@ internal static class CompatibilityReferenceChecks
         Check(candidateJson.TryGetProperty("Evaluation", out _) && !candidateJson.TryGetProperty("AnalysisRequest", out _), "Candidate carries final evaluation independently of analysis request");
         Check(!candidateJson.TryGetProperty("PredictionRequest", out _), "Internal rename leaked into candidate schema");
         CheckModernPatchPrediction(Check);
+        Check(OrdinarySearchData.IsAvailable(RuntimeVersionCompatibility.Beta115Version) &&
+            OrdinarySearchData.TryGet(RuntimeVersionCompatibility.Beta115Version, out var current) &&
+            current.RuntimeAuthority.GameVersion == RuntimeVersionCompatibility.Beta115Version &&
+            current.Characters.Count == 6 &&
+            current.Solo(BaseGameModelKeys.Characters.Necrobinder, 10).EffectAuthority?.CharacterRewardPool?.Any(card =>
+                card.CardKey.Entry == "FEAR" && card.CardType == Core.Effects.Snapshots.EffectCardType.Skill) == true,
+            "The 0.115.0 ordinary capture contains the current card types and six characters");
         Console.WriteLine($"CompatibilityReference checks={checks};PASS");
         return 0;
     }

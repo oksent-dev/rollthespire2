@@ -24,12 +24,24 @@ public partial class Runner : Node
     {
         try
         {
-            string pack = Arg("--pck"), output = Path.GetFullPath(Arg("--output"));
-            if (!ProjectSettings.LoadResourcePack(pack, replaceFiles: true))
+            string output = Path.GetFullPath(Arg("--output"));
+            string gameDll = Path.GetFullPath(Arg("--game-dll"));
+            string gameDirectory = Path.GetDirectoryName(gameDll)!;
+            System.Runtime.Loader.AssemblyLoadContext.Default.Resolving += (_, name) =>
+            {
+                string dependency = Path.Combine(gameDirectory, name.Name + ".dll");
+                return File.Exists(dependency) ? System.Runtime.Loader.AssemblyLoadContext.Default.LoadFromAssemblyPath(dependency) : null;
+            };
+            bool loadLocalization = !OS.GetCmdlineUserArgs().Contains("--without-localization");
+            if (loadLocalization && !ProjectSettings.LoadResourcePack(Arg("--pck"), replaceFiles: true))
                 throw new InvalidDataException("Versioned pack required");
-            string version = VerifiedAssemblyVersion(Arg("--game-dll"));
+            string version = VerifiedAssemblyVersion(gameDll);
+            if (!loadLocalization && version != RuntimeVersionCompatibility.Beta115Version)
+                throw new InvalidDataException("Capture without localization is validated for 0.115.0 only");
+            if (OS.GetCmdlineUserArgs().Contains("--repo-root"))
+                System.Environment.CurrentDirectory = Path.GetFullPath(Arg("--repo-root"));
             System.Environment.SetEnvironmentVariable("RT2_AUTHORED_GODOT_RUNNER", "1");
-            NativeWorkbenchCheckEnvironment.Initialize("OrdinarySearchData.Native", version);
+            NativeWorkbenchCheckEnvironment.Initialize("OrdinarySearchData.Native", version, loadLocalization);
             if (MegaCrit.Sts2.Core.Modding.ModManager.Mods.Any(m => m.state == MegaCrit.Sts2.Core.Modding.ModLoadState.Loaded) ||
                 HarmonyLib.Harmony.GetAllPatchedMethods().Any())
                 throw new InvalidDataException("The generator requires a clean native model registry");
@@ -73,12 +85,12 @@ public partial class Runner : Node
             var seed = ProfileSeedGenerator.CreateProbeSeed(profile);
             var provenance = OrderedPartyAuthority.Hash(string.Join(",", serial.UnlockedEpochs.Order()) + "|" +
                 string.Join(",", serial.EncountersSeen.Select(id => id.ToString()).Order()) + "|" + serial.NumberOfRuns);
-            var header = new OrdinarySearchData.Header(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Arg("--game-dll")))), registry, encounters, chars, decks.ToArray(), serial.UnlockedEpochs.ToArray(),
+            var header = new OrdinarySearchData.Header(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(gameDll))), registry, encounters, chars, decks.ToArray(), serial.UnlockedEpochs.ToArray(),
                 serial.EncountersSeen.Select(id => new ModelKey(id.Category, id.Entry)).ToArray(), serial.NumberOfRuns, provenance, targets);
             Directory.CreateDirectory(output);
             string Prefix(string file) => Path.Combine(output, version + "-" + file + ".br");
             if (!OS.GetCmdlineUserArgs().Contains("--verify-only")) Write(Prefix("header"), header);
-            Console.WriteLine($"OrdinarySearchNative version={version} semantic={registry.Fingerprint.OverallSemanticHash} gameSha256={Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Arg("--game-dll"))))}");
+            Console.WriteLine($"OrdinarySearchNative version={version} semantic={registry.Fingerprint.OverallSemanticHash} gameSha256={Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(gameDll)))}");
             foreach (var key in chars)
                 foreach (bool party in new[] { false, true })
                 {

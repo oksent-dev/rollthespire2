@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$GodotExe,
-    [Parameter(Mandatory)][string]$GamePck,
+    [string]$GamePck,
+    [switch]$WithoutLocalization,
     [Parameter(Mandatory)][string]$Output,
     [Parameter(Mandatory)][string]$Cache,
     [string]$GameAssemblyDirectory,
@@ -10,14 +11,19 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
-$GamePck = (Resolve-Path $GamePck).Path
+if ($WithoutLocalization -and $GamePck) { throw 'Choose either -GamePck or -WithoutLocalization.' }
+if (!$WithoutLocalization -and !$GamePck) { throw 'Pass -GamePck or use -WithoutLocalization for 0.115.0.' }
+if ($GamePck) { $GamePck = (Resolve-Path -LiteralPath $GamePck).Path }
+if ($GameAssemblyDirectory) { $GameAssemblyDirectory = (Resolve-Path -LiteralPath $GameAssemblyDirectory).Path }
 $GodotExe = (Resolve-Path $GodotExe).Path
 $Cache = [IO.Path]::GetFullPath($Cache)
 $Output = [IO.Path]::GetFullPath($Output)
 [IO.Directory]::CreateDirectory($Cache) | Out-Null
 
 if (!$SkipBuild) {
-    dotnet build (Join-Path $PSScriptRoot 'OrdinarySearchDataGenerator.csproj') -c Release -p:Rt2ModsDir= -m:1
+    $buildArgs = @('-c','Release','-p:Rt2ModsDir=','-m:1')
+    if ($GameAssemblyDirectory) { $buildArgs += "-p:Sts2ReferenceDir=$GameAssemblyDirectory" }
+    dotnet build (Join-Path $PSScriptRoot 'OrdinarySearchDataGenerator.csproj') @buildArgs
     if ($LASTEXITCODE) { throw 'Generator build failed' }
 }
 $hostDir = Join-Path $Cache 'native'
@@ -27,6 +33,7 @@ Copy-Item (Join-Path $PSScriptRoot '.godot/mono/temp/bin/Release/*') $bin -Force
 foreach ($file in 'project.godot','Runner.cs','Runner.tscn') {
     Copy-Item (Join-Path $PSScriptRoot $file) $hostDir -Force
 }
+$gameDll = Join-Path $bin 'sts2.dll'
 if ($GameAssemblyDirectory) {
     $gameDll = Join-Path $GameAssemblyDirectory 'sts2.dll'
     if (!(Test-Path -LiteralPath $gameDll -PathType Leaf)) { throw "Missing game DLL at $gameDll" }
@@ -42,9 +49,11 @@ $start.CreateNoWindow = $true
 $start.WorkingDirectory = $repo
 $start.Environment['APPDATA'] = Join-Path $Cache 'appdata'
 $start.Environment['LOCALAPPDATA'] = Join-Path $Cache 'localappdata'
-foreach ($arg in @('--headless','--path',$hostDir,'--','--pck',$GamePck,'--game-dll',(Join-Path $bin 'sts2.dll'),'--output',$Output)) {
+foreach ($arg in @('--headless','--path',$hostDir,'--','--repo-root',$repo,'--game-dll',$gameDll,'--output',$Output)) {
     $start.ArgumentList.Add($arg)
 }
+if ($WithoutLocalization) { $start.ArgumentList.Add('--without-localization') }
+else { $start.ArgumentList.Add('--pck'); $start.ArgumentList.Add($GamePck) }
 if ($VerifyOnly) { $start.ArgumentList.Add('--verify-only') }
 if ($Embedded) { $start.ArgumentList.Add('--embedded') }
 $start.RedirectStandardOutput = $true

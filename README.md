@@ -8,7 +8,7 @@ RolltheSpire2 (RT2) is an in-game seed search and analysis mod for **Slay the Sp
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3755166888) · [Download the latest release](https://github.com/FalseOcean/rollthespire2/releases/latest)
 
-On Windows, RT2 automatically selects rules for stable **0.111.1** and beta **0.114.0**. The fork's **Public Beta 0.115.0** build fixes the game API changes for event prediction and selects Compatible search using the current game data. Prediction rules still carry the unverified-version warning. Ordinary search for 0.115.0 requires a new native capture. [Fork releases](https://github.com/oksent-dev/rollthespire2/releases)
+The fork supports **Public Beta 0.115.0** with updated in-run event bindings and a fresh Ordinary search capture for all six characters. Compatible search uses the current game data. Prediction rules retain the version warning because the native parity checks cover a sample of game outcomes. [Fork releases](https://github.com/oksent-dev/rollthespire2/releases)
 
 **RT2 1.5.2**　Use Ordinary environment to find shareable seeds with vanilla rules and all content unlocked. Compatible environment can read a solo or multiplayer lobby and search using mods, save progress, or standard custom runs. Switch environments in Search settings.
 

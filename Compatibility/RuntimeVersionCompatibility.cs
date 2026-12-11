@@ -160,6 +160,7 @@ public static class RuntimeVersionCompatibility
     public const string Beta113Version = "0.113.0";
     public const string SupportedStableVersion = Stable111Version;
     public const string Beta114Version = "0.114.0";
+    public const string Beta115Version = "0.115.0";
     public const string SupportedBetaVersion = Beta114Version;
 
     public const string LatestAuditedVersion = Beta111Version;

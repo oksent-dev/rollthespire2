@@ -2,6 +2,7 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
 using MegaCrit.Sts2.Core.Models;
+using RolltheSpire2.Compatibility;
 
 public partial class Runner
 {
@@ -18,6 +19,7 @@ public partial class Runner
             throw new InvalidDataException("Loaded game assembly differs from generator input");
         return sha switch
         {
+            "395DC11003EA6ABED934D9CE13CEC62C151715B30399A0D7805978A4E3BDBBF0" => RuntimeVersionCompatibility.Beta115Version,
             "DDCEB87905B6096DEB7BE975922E24A53992453675DF26DF545B1C46B1826C5D" => "0.114.0",
             "62ECBE91093E1FA862DE4329AAC865209DCB297804CAF0F0520D92D8C0B4A9C3" => "0.113.1",
             "A6CC282C52B96AD2E01D5692B1144B33AA8E3BA4E969582F648ECB13B2F751D7" => "0.113.0",
