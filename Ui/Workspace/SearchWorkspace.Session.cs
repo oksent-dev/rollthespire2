@@ -2,6 +2,7 @@ using RolltheSpire2.Ui.Persistence;
 using Godot;
 using RolltheSpire2.Bootstrap;
 using RolltheSpire2.Compatibility;
+using RolltheSpire2.Infrastructure.Snapshots;
 using RolltheSpire2.Search.Runtime;
 using RolltheSpire2.Search.Contracts;
 using RolltheSpire2.Search.Compilation;
@@ -22,12 +23,19 @@ internal sealed partial class SearchWorkspace
     private static SearchWorkspace? FindOpenStore(string key) =>
         OpenStores.TryGetValue(key, out var reference) && reference.TryGetTarget(out var store) ? store : null;
 
-    internal static SearchWorkspace Open(string directory)
+    internal static SearchWorkspace Open(string directory, ModRuntimeSnapshot? runtime = null)
     {
         string key = StoreKey(directory);
-        if (FindOpenStore(key) is { } existing) return existing;
-        var store = new SearchWorkspace(directory, initializeSearchCursor: false);
-        OpenStores[key] = new(store);
+        var store = FindOpenStore(key);
+        if (store is null)
+        {
+            store = new SearchWorkspace(directory, initializeSearchCursor: false);
+            OpenStores[key] = new(store);
+        }
+        // Keep the stored preference for when the player returns to a game version
+        // with an embedded capture. Never pass an older capture off as current.
+        if (runtime is { Detection.IsExact: true, Compatibility.AllowsProductionSearch: true })
+            store.OrdinarySearchAvailable = OrdinarySearchData.IsAvailable(runtime.Detection.NormalizedVersion);
         return store;
     }
 

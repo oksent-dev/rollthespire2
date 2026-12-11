@@ -196,7 +196,7 @@ internal sealed partial class AppShellHostRoot : Control
     public void Initialize(ModRuntimeSnapshot snapshot)
     {
         _snapshot = snapshot;
-        _menuWorkspace = SearchWorkspace.Open(OS.GetUserDataDir());
+        _menuWorkspace = SearchWorkspace.Open(OS.GetUserDataDir(), snapshot);
         MegaCrit.Sts2.Core.Saves.SaveManager.Instance.ProfileIdChanged += HandleProfileChanged;
         var preferences = _menuWorkspace.Preferences;
         string language = preferences.LanguageOverride is "zh" or "en"

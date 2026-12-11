@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-    <Version>1.5.1</Version>
+    <Version>1.5.2</Version>
     <InformationalVersion>$(Version)+$(Configuration)</InformationalVersion>
     <NoWarn>$(NoWarn);MSB3270;STS002</NoWarn>
   </PropertyGroup>
@@ -59,7 +59,7 @@
 
   <ItemGroup>
     <AssemblyMetadata Include="Rt2BuildIdentity" Value="$(AssemblyName)-$(Version)-Production" />
-    <AssemblyMetadata Include="Rt2CompatibilityTarget" Value="Beta110-0.110.1-AuditedExact_Beta111-0.111.0-AcceptedCompatible-Modern110Semantic_Stable111-0.111.1-AcceptedCompatible-Modern110Semantic_Beta113-0.113.0-Provisional-Modern113Semantic" />
+    <AssemblyMetadata Include="Rt2CompatibilityTarget" Value="Beta110-0.110.1-AuditedExact_Beta111-0.111.0-AcceptedCompatible-Modern110Semantic_Stable111-0.111.1-AcceptedCompatible-Modern110Semantic_Beta113-0.113.0-Provisional-Modern113Semantic_Beta115-0.115.0-Provisional-Modern113Semantic" />
     <AssemblyMetadata Include="Rt2BuildConfiguration" Value="$(Configuration)" />
   </ItemGroup>
 

@@ -41,13 +41,18 @@ internal sealed class OrdinarySearchData
         _open = open;
     }
 
+    internal static bool IsAvailable(string exactVersion) =>
+        typeof(OrdinarySearchData).Assembly.GetManifestResourceInfo(ResourcePrefix(exactVersion) + "header.br") is not null;
+
+    private static string ResourcePrefix(string exactVersion) => "RolltheSpire2.OrdinarySearch." + exactVersion + "-";
+
     internal static bool TryGet(string exactVersion, out OrdinarySearchData data)
     {
         data = null!;
         if (string.IsNullOrWhiteSpace(exactVersion)) return false;
         if (Loaded.TryGetValue(exactVersion, out data!)) return true;
         var assembly = typeof(OrdinarySearchData).Assembly;
-        string prefix = "RolltheSpire2.OrdinarySearch." + exactVersion + "-";
+        string prefix = ResourcePrefix(exactVersion);
         using var stream = assembly.GetManifestResourceStream(prefix + "header.br");
         if (stream is null) return false;
         var header = Read<Header>(stream);

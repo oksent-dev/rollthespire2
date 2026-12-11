@@ -56,7 +56,8 @@ internal static partial class PredictorLiveRunCapture
         if (native.BaseRoom is not EventRoom room) return LiveRoomProgress.Unobserved;
         if (!ReferenceEquals(native.CurrentRoom, room)) return LiveRoomProgress.Resolving;
         var sync = RunManager.Instance.EventSynchronizer;
-        if (sync?.Events is [var ev] && ev.Id == room.CanonicalEvent.Id && ReferenceEquals(ev.Owner, native.Players[0]))
+        if (sync is not null && EventRuntimeBinding.OnlyEvent(sync) is { } ev &&
+            ev.Id == room.CanonicalEvent.Id && ReferenceEquals(ev.Owner, native.Players[0]))
         {
             // Several ordinary events set their final page before awaiting a reward
             // or combat. The synchronizer retains every chosen-option task until exit.

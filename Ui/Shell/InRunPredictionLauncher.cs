@@ -40,9 +40,8 @@ internal sealed partial class InRunPredictionLauncher : Button
         {
             var player = run.Players[slot];
             if (player.NetId != localId) continue;
-            if (slot >= synchronizer.Events.Count) return false;
-            var candidate = synchronizer.Events[slot];
-            if (!ReferenceEquals(candidate.Owner, player) || candidate.Id != room.CanonicalEvent.Id) return false;
+            var candidate = EventRuntimeBinding.AtSlot(synchronizer, slot);
+            if (candidate is null || !ReferenceEquals(candidate.Owner, player) || candidate.Id != room.CanonicalEvent.Id) return false;
             current = candidate;
             return true;
         }

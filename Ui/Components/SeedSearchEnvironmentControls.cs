@@ -16,6 +16,9 @@ internal static class SeedSearchEnvironmentControls
         }
         option.SetItemText(0, text.Get("settings.search_environment.ordinary"));
         option.SetItemText(1, text.Get("settings.search_environment.compatible"));
+        option.SetItemDisabled(0, !workspace.OrdinarySearchAvailable);
+        option.SetItemTooltip(0, workspace.OrdinarySearchAvailable ? string.Empty
+            : text.Get("settings.search_environment.ordinary_unavailable"));
         option.Select(option.GetItemIndex((int)workspace.SearchEnvironment));
         option.Disabled = workspace.Runtime.Receiving;
     }

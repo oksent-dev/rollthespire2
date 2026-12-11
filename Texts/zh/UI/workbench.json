@@ -699,6 +699,7 @@
   "query.combat.paused": "暂停",
   "query.combat.paused_hunter": "已启用精英猎手，战斗奖励暂不参与筛种。取消精英猎手后恢复已填条件。",
   "query.combat.paused_only": "战斗奖励已暂停。添加其他筛选条件或取消精英猎手后即可开始。",
+  "settings.search_environment.ordinary_unavailable": "此游戏版本尚无内置的原版筛种数据。兼容筛种使用当前游戏的数据。",
   "query.environment.ordinary_data_unavailable": "此版本尚无可用的原版筛种数据，可切换到兼容环境。",
   "query.environment.requires_compatible": "这组条件使用了自定义玩法，请切换到兼容环境。",
   "query.combat.guide.title": "战斗奖励 · 使用说明",

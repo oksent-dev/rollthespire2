@@ -75,8 +75,7 @@ internal static class PredictorSeedCapture
         if (!RuntimeProfilePolicies.SupportsPredictorSeedInitialization(context.VersionResolution))
             throw new InvalidOperationException("PredictorSeedInitializationVersionUnsupported:" + context.GameVersion);
         PredictorSeedState.ValidateContext(context);
-        var unlocks = new UnlockState(context.RevealedEpochs,
-            context.SeenEncounters.Select(k => new ModelId(k.Category, k.Entry)), context.NumberOfRuns);
+        var unlocks = RestoreUnlocks(context);
         var authority = RuntimeContextAuthorityCapture.CaptureRuntimeReadOnly(
             context.RuntimeProfile, context.Seed,
             CharacterIdentity.FromKey(context.Character), context.Ascension, context.GameVersion,
@@ -87,6 +86,23 @@ internal static class PredictorSeedCapture
             authority.UnlockSnapshotFingerprint != context.UnlockFingerprint)
             throw new InvalidOperationException("PredictorDeclaredAuthorityFingerprintMismatch");
         return CreateRun(context, authority);
+    }
+
+    private static readonly System.Reflection.PropertyInfo? SerializedWongoPoints =
+        typeof(SerializableUnlockState).GetProperty("WongoPoints");
+
+    private static UnlockState RestoreUnlocks(PredictorContext context)
+    {
+        // Use the stable serialization entry point across the native constructor
+        // change. Newer builds can also restore the points recorded with the context.
+        var serialized = new SerializableUnlockState
+        {
+            UnlockedEpochs = context.RevealedEpochs.ToList(),
+            EncountersSeen = context.SeenEncounters.Select(key => new ModelId(key.Category, key.Entry)).ToList(),
+            NumberOfRuns = context.NumberOfRuns
+        };
+        if (context.AccountWongoPoints is int points) SerializedWongoPoints?.SetValue(serialized, points);
+        return UnlockState.FromSerializable(serialized);
     }
 
     internal static ImmutableArray<PredictorCardLevelMetadata> CaptureLevels(CardModel canonical)
@@ -167,7 +183,7 @@ internal static class PredictorSeedCapture
             }).ToImmutableArray();
         var potions = context.PotionPool.Select(p => p with
         { CanBeGeneratedInCombat = ModelDb.GetById<PotionModel>(new ModelId(p.Key.Category, p.Key.Entry)).CanBeGeneratedInCombat }).ToImmutableArray();
-        var unlocks = new UnlockState(context.RevealedEpochs, context.SeenEncounters.Select(k => new ModelId(k.Category, k.Entry)), context.NumberOfRuns);
+        var unlocks = RestoreUnlocks(context);
         var capturedCharacterCards = effects.CharacterRewardPool!.Where(c => c.IsUnlockedInCapturedPool && !c.IsMultiplayerOnly &&
             c.Rarity is RolltheSpire2.Core.Effects.Snapshots.EffectCardRarity.Common or RolltheSpire2.Core.Effects.Snapshots.EffectCardRarity.Uncommon or RolltheSpire2.Core.Effects.Snapshots.EffectCardRarity.Rare)
             .Select(c => c.CardKey);

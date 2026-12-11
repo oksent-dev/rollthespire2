@@ -8,9 +8,9 @@ RolltheSpire2 (RT2) is an in-game seed search and analysis mod for **Slay the Sp
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3755166888) · [Download the latest release](https://github.com/FalseOcean/rollthespire2/releases/latest)
 
-On Windows, the same RT2 installation automatically selects the rules for stable **0.111.1** and beta **0.114.0**.
+On Windows, RT2 automatically selects rules for stable **0.111.1** and beta **0.114.0**. The fork's **Public Beta 0.115.0** build fixes the game API changes for event prediction and selects Compatible search using the current game data. Prediction rules still carry the unverified-version warning. Ordinary search for 0.115.0 requires a new native capture. [Fork releases](https://github.com/oksent-dev/rollthespire2/releases)
 
-**RT2 1.5.1**　Use Ordinary environment to find shareable seeds with vanilla rules and all content unlocked. Compatible environment can read a solo or multiplayer lobby and search using mods, save progress, or standard custom runs. Switch environments in Search settings.
+**RT2 1.5.2**　Use Ordinary environment to find shareable seeds with vanilla rules and all content unlocked. Compatible environment can read a solo or multiplayer lobby and search using mods, save progress, or standard custom runs. Switch environments in Search settings.
 
 ## Seed search
 
@@ -43,7 +43,7 @@ Enable **Show tools button** in RT2 Settings. When you reach Crystal Sphere, sel
 
 ### Manual installation from GitHub (Windows)
 
-1. Exit the game. Open the [latest GitHub release](https://github.com/FalseOcean/rollthespire2/releases/latest) and download the `RolltheSpire2-<version>.zip` file under **Assets**. The `-source` ZIP and the **Source code** archives are for building the mod.
+1. Exit the game. For Public Beta 0.115.0, get the install ZIP from the [fork releases](https://github.com/oksent-dev/rollthespire2/releases). The [upstream releases](https://github.com/FalseOcean/rollthespire2/releases/latest) provide builds for earlier game versions.
 2. In your Steam Library, right-click **Slay the Spire 2** and select **Manage → Browse local files**. Find the `mods` folder in the game directory, or create it if needed.
 3. Extract the ZIP and place its `RolltheSpire2` folder in `mods`. You should see `RolltheSpire2.dll` and `RolltheSpire2.json` directly inside `mods/RolltheSpire2`.
 4. Launch the game and enable **RolltheSpire2** under **Mods** on the main menu. Restart if prompted, then open RT2 from the upper left of the main menu.

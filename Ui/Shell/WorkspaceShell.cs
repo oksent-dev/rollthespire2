@@ -73,7 +73,7 @@ internal sealed partial class WorkspaceShell : Control
         MouseFilter = MouseFilterEnum.Stop;
         ClipContents = true;
         // Read existing preferences without creating a Search cursor for an empty UI.
-        _persistence = SearchWorkspace.Open(persistenceDirectory);
+        _persistence = SearchWorkspace.Open(persistenceDirectory, snapshot);
         if (_liveRun is null)
         {
             VisibilityChanged += UpdateFrameRateVisibility;

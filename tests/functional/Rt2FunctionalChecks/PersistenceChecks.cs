@@ -1,6 +1,7 @@
 using RolltheSpire2.Ui.Workspace;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using RolltheSpire2.Bootstrap;
 using RolltheSpire2.Compatibility;
 using RolltheSpire2.Core.Authority;
 using RolltheSpire2.Core.Authority.Runtime;
@@ -1988,6 +1989,29 @@ internal static class PersistenceChecks
             File.WriteAllText(path, JsonSerializer.Serialize(fresh.WithoutCapturedAuthority(), Json));
             store.AdoptPreparedWorkbenchRead(repairedExternally);
             Check(store.LoadWorkbench()!.Ascension == 3 && File.Exists(path), "A repaired file supersedes a prepared parse error without quarantining the repair");
+        });
+
+        Case("workbench-version-without-ordinary-data", directory =>
+        {
+            ModRuntimeSnapshot Runtime(string version) => ModRuntimeSnapshot.NotInitialized with
+            {
+                Detection = new(version, version, "beta", "fixture", true, ""),
+                Compatibility = RuntimeVersionCompatibility.Resolve(version)
+            };
+
+            var store = SearchWorkspace.Open(directory, Runtime("0.114.0"));
+            store.SetSearchEnvironment(SeedSearchEnvironment.Ordinary);
+            store.SaveWorkbench(Workbench() with { Environment = SeedSearchEnvironment.Ordinary, Ascension = 7 });
+            var upgraded = SearchWorkspace.Open(directory, Runtime("0.115.999"));
+            Check(!upgraded.OrdinarySearchAvailable && upgraded.HasChosenSearchEnvironment &&
+                upgraded.SearchEnvironment == SeedSearchEnvironment.Compatible && upgraded.LoadWorkbench() is null,
+                "Without an exact capture Compatible is selected and the Ordinary draft is kept separate");
+            upgraded.SetSearchEnvironment(SeedSearchEnvironment.Ordinary);
+            Check(upgraded.SearchEnvironment == SeedSearchEnvironment.Compatible,
+                "The unavailable Ordinary environment cannot be selected");
+            var rolledBack = SearchWorkspace.Open(directory, Runtime("0.114.0"));
+            Check(rolledBack.OrdinarySearchAvailable && rolledBack.SearchEnvironment == SeedSearchEnvironment.Ordinary &&
+                rolledBack.LoadWorkbench() is { Ascension: 7 }, "The saved Ordinary mode and draft survive a downgrade");
         });
 
         Case("workbench-mode-isolated-preparation-and-recovery", directory =>

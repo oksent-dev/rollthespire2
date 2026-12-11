@@ -699,6 +699,7 @@
   "query.combat.paused": "Paused",
   "query.combat.paused_hunter": "Big Game Hunter pauses battle reward filters. Turn it off to use your saved conditions again.",
   "query.combat.paused_only": "Battle rewards are paused. Add another filter or turn off Big Game Hunter to start.",
+  "settings.search_environment.ordinary_unavailable": "This game version has no embedded vanilla search data. Compatible search uses your current game data.",
   "query.environment.ordinary_data_unavailable": "Vanilla search data is unavailable for this version. Switch to the compatible environment.",
   "query.environment.requires_compatible": "These conditions use a custom game. Switch to the compatible environment.",
   "query.combat.guide.title": "Combat rewards · Guide",

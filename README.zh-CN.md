@@ -8,9 +8,9 @@ RolltheSpire2（RT2）是《杀戮尖塔 2》的游戏内筛种与种子分析 M
 
 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3755166888) · [GitHub 下载最新版](https://github.com/FalseOcean/rollthespire2/releases/latest)
 
-在 Windows 上，同一份 RT2 会为游戏正式版 **0.111.1** 和测试版 **0.114.0** 自动选择对应规则。
+在 Windows 上，RT2 会为游戏正式版 **0.111.1** 和测试版 **0.114.0** 自动选择对应规则。本分支针对 **0.115.0 公开测试版** 修复了事件预测所用的游戏 API，并使用当前游戏数据进入兼容筛种。预测规则仍显示版本未验证的提示；普通筛种需要重新采集 0.115.0 的原版数据。[分支发布页](https://github.com/oksent-dev/rollthespire2/releases)
 
-**RT2 1.5.1**　普通环境适合按原版、全解锁规则找种子并与别人分享。兼容环境可以读取单人或多人大厅，按模组、存档进度及标准自定义玩法筛种。两种环境可以在「搜索设置」中切换。
+**RT2 1.5.2**　普通环境适合按原版、全解锁规则找种子并与别人分享。兼容环境可以读取单人或多人大厅，按模组、存档进度及标准自定义玩法筛种。两种环境可以在「搜索设置」中切换。
 
 ## 筛种
 
@@ -43,7 +43,7 @@ RT2 会根据查询和设备选择 CPU 或 GPU。搜索时可以查看条件的�
 
 ### 从 GitHub 手动安装（Windows）
 
-1. 退出游戏。打开 [GitHub 最新发布页](https://github.com/FalseOcean/rollthespire2/releases/latest)，在 **Assets** 中下载 `RolltheSpire2-版本号.zip`。带 `-source` 的 ZIP 和 `Source code` 都是供编译用的源码包。
+1. 退出游戏。0.115.0 公开测试版的安装 ZIP 请从[分支发布页](https://github.com/oksent-dev/rollthespire2/releases)下载。[上游发布页](https://github.com/FalseOcean/rollthespire2/releases/latest)提供面向旧版游戏的安装包。
 2. 在 Steam 库中右键《杀戮尖塔 2》，选择**管理 → 浏览本地文件**。在打开的游戏安装目录中找到 `mods` 文件夹。如果没有，就新建一个。
 3. 解压安装包，把里面的 `RolltheSpire2` 文件夹放进 `mods`。打开 `mods/RolltheSpire2` 后，应能直接看到 `RolltheSpire2.dll` 和 `RolltheSpire2.json`。
 4. 启动游戏，在主菜单的 **Mods（模组）** 中启用 **RolltheSpire2**。按游戏提示重启后，即可从主菜单左上角打开 RT2。

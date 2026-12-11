@@ -81,8 +81,9 @@ internal static class CompatibilityReferenceChecks
             reference.Neow is { } opening && offers.SequenceEqual(opening.Choices.Select(choice => choice.RelicKey)),
             "The accepted patch preserves the Modern113 opening and its ordered choices");
         check(patch.Warnings.All(w => w.Code != PredictionWarningCode.UnverifiedVersionFallback) &&
-            Observe("0.113.9").Warnings.Any(w => w.Code == PredictionWarningCode.UnverifiedVersionFallback),
-            "Only the unknown later patch warns about provisional reuse");
+            Observe("0.113.9").Warnings.Any(w => w.Code == PredictionWarningCode.UnverifiedVersionFallback) &&
+            Observe("0.115.0").Warnings.Any(w => w.Code == PredictionWarningCode.UnverifiedVersionFallback),
+            "Unverified newer releases warn about provisional rule reuse");
         check(patch.Diagnostics.Single(d => d.Code == PredictionDiagnosticCodes.RuntimeAuditFingerprint).Value ==
             RuntimeVersionCompatibility.Resolve("0.113.1").EvidenceCode,
             "The accepted patch records its own version evidence under the shared adapter");
@@ -92,7 +93,7 @@ internal static class CompatibilityReferenceChecks
         var input = TrustedRootHashInput.FromCanonicalSeed(Beta111Profile.Instance, seed);
         var absent = new[] { BaseGameModelKeys.Relics.NewLeaf, BaseGameModelKeys.Relics.LargeCapsule,
             BaseGameModelKeys.Relics.NeowsBones, BaseGameModelKeys.Relics.SmallCapsule }.First(key => !offers.Contains(key));
-        foreach (string version in new[] { RuntimeVersionCompatibility.SupportedBetaVersion, "0.114.0", "1.0.0" })
+        foreach (string version in new[] { RuntimeVersionCompatibility.SupportedBetaVersion, "0.115.0", "1.0.0" })
         foreach (var (target, expected) in new[] { (BaseGameModelKeys.Relics.PhialHolster, SearchDisposition.Match), (absent, SearchDisposition.NoMatch) })
         {
             var query = SearchQuery.Empty with { LegacyNeow = LegacyNeowSemanticConstraints.Empty with { NeowRelics = new([target], [], []) } };
